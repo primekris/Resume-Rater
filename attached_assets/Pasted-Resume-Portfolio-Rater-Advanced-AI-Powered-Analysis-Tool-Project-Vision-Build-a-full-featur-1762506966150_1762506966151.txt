@@ -1,0 +1,223 @@
+Resume & Portfolio Rater (Advanced AI-Powered Analysis Tool)
+🎯 Project Vision:
+
+Build a full-featured AI-integrated web application where users can upload their resumes or portfolios and instantly get a detailed score, ATS compatibility check, skill gap analysis, and actionable improvements. The application should be cleanly designed in black, white, and grey, fully minimal and responsive across devices.
+
+✅ Key Functionalities
+1. Smart File Support
+
+Upload and analyze:
+
+PDF resumes
+
+DOCX resumes
+
+Plain text equivalent resumes
+
+Input or detect:
+
+LinkedIn profile URLs
+
+Personal website/portfolio URLs
+
+Extract and analyze content effectively using backend parsing and AI-powered text extraction.
+
+2. ATS Compatibility Check
+
+Detect problematic formatting elements:
+
+Nested tables, multi-columns, special characters, icons, multi-color text
+
+Look for required sections:
+
+Name, Summary, Experience, Skills, Education, etc.
+
+Score based on:
+
+Readability
+
+Standard ATS parser compatibility
+
+Clean section headings
+
+Use of simple formatting (fonts, layout)
+
+3. Skill Gap Analysis
+
+Compare user resume content to:
+
+Target job descriptions (user uploads JD)
+
+Predefined skills list per domain
+
+Skills database (e.g. React, Kotlin, TensorFlow, SEO)
+
+Suggest missing skills (hard & soft)
+
+Allow users to manually enter the role they want → personalized role-based suggestions
+
+4. Content Quality Scanner
+
+Detect:
+
+Passive voice
+
+Repetitive/overused terms
+
+Buzzwords and filler content
+
+Analyze sentence structure via readability score (e.g., Flesch-Kincaid)
+
+Scores sections for clarity and professionalism
+
+5. Keyword Optimization
+
+Identify in-demand keywords in resume, based on:
+
+Target industry trends (ML, Dev, Design, Marketing, etc.)
+
+Direct match with job descriptions provided by user
+
+Display:
+
+Keyword cloud
+
+Keyword relevance percentage
+
+Category break-up (tools, languages, soft skills etc.)
+
+6. Resume Version Comparison
+
+Upload 2 versions of resumes
+
+Compare side-by-side metrics:
+
+ATS Score
+
+Keyword matching
+
+Structure score
+
+Content score
+
+Show % improvement
+
+🧠 Advanced AI/Analysis Features
+🧩 Detailed Suggestions (for each resume section)
+
+Suggestions categorized by:
+
+Summary, Experience, Skills, Education, Portfolio
+
+Example feedback:
+
+“Try adding quantifiable results in your work experience.”
+
+“Use active voice to make your statements more dynamic.”
+
+🔄 Rewrite Suggestions
+
+Auto-generate better versions of bullets using AI:
+
+Input: Handled client calls
+
+Output: Engaged with over 50 clients to gather project feedback, boosting satisfaction rates by 30%
+
+🧾 Job Match Analyzer
+
+Upload a Job Description (PDF, docx, or paste text)
+
+Analyze and match resume to job requirements
+
+Show:
+
+Compatibility score
+
+Missing keywords and sections
+
+Suggested section or content changes to match
+
+📊 Visual Insights
+
+Graphs and charts powered by Chart.js
+
+Types:
+
+Skill Radar Chart → shows skill vs role match
+
+Keyword Heatmap → highlights strong and weak areas
+
+Resume Structure Heatmap → detects content density
+
+🎨 UI/UX Features
+
+Drag & Drop Resume Upload
+
+Loading animation / radar scan effect during resume processing
+
+Minimal, clean theme: Black, White, Grey
+
+Score Card UI:
+
+Circular progress bar or star-based ratings
+
+Side-by-side preview with highlights using color-coded labels:
+
+Grammar issues → red
+
+Missing skills → yellow
+
+Strong achievements → green
+
+Dark / Light Mode Toggle
+
+☁️ Bonus Features (Optional Enhancements)
+
+Export:
+
+Resume report as PDF or Word
+
+Fix suggestions for offline work
+
+Save and access previous uploads via profile login
+
+Shareable public profile with resume score badge
+
+LinkedIn optimization mode:
+
+Highlight LinkedIn profile issues
+
+Email integration to send full analysis report
+
+⚙️ Tech Stack & Infrastructure
+Component	Tools / Frameworks
+Backend	Python (Flask or FastAPI)
+File Parsing	pdfplumber, python-docx, textract, BeautifulSoup
+Text Analysis	spaCy, regex, textstat
+AI Suggestions	GPT API or custom LLM models
+Frontend	HTML5, Tailwind CSS, JavaScript
+Charting	Chart.js, D3.js for diagrams
+Hosting	Render (Standard Web Service)
+Database (Optional)	MongoDB or SQLite
+📁 Project Structure
+resume-rater/
+|-- backend/
+|   |-- app.py
+|   |-- parsing.py
+|   |-- ats_check.py
+|   |-- skill_analysis.py
+|   |-- ai_suggestions.py
+|   |-- job_matcher.py
+|-- frontend/
+|   |-- index.html
+|   |-- rate.html
+|   |-- compare.html
+|   |-- result.css
+|   |-- app.js
+|-- static/
+|   |-- images/
+|   |-- js/
+|-- templates/
+|-- README.md
+|-- requirements.txt
+|-- Procfile
