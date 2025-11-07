@@ -1,16 +1,17 @@
 import os
-
-
-# Set the folder name and create if it doesn't exist
-UPLOAD_FOLDER = os.path.join(os.getcwd(), 'uploads')
-if not os.path.exists(UPLOAD_FOLDER):
-    os.makedirs(UPLOAD_FOLDER)
-
 import sys
 from flask import Flask, render_template, request, jsonify
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 import traceback
+
+# Dynamic upload folder configuration
+if os.getenv('RENDER'):  # Render-hosted environment
+    UPLOAD_FOLDER = '/tmp/uploads'
+else:
+    UPLOAD_FOLDER = os.path.join(os.getcwd(), 'uploads')
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -22,7 +23,7 @@ from backend.job_matcher import match_job_description
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SESSION_SECRET', 'dev-secret-key-change-in-production')
-app.config['UPLOAD_FOLDER'] = 'uploads'
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 CORS(app)
 
@@ -31,9 +32,11 @@ ALLOWED_EXTENSIONS = {'pdf', 'docx', 'doc', 'txt'}
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
+
 @app.route('/')
 def index():
     return render_template('index.html')
+
 
 @app.route('/analyze', methods=['POST'])
 def analyze_resume():
@@ -56,14 +59,12 @@ def analyze_resume():
         file_extension = filename.rsplit('.', 1)[1].lower()
         
         resume_data = parse_resume(file_path, file_extension)
-        
         ats_results = check_ats_compatibility(resume_data)
         
         job_description = request.form.get('job_description', '')
         skill_results = analyze_skills(resume_data, job_description if job_description else None)
         
         content_quality = analyze_content_quality(resume_data)
-        
         contact_info = extract_contact_info(resume_data['raw_text'])
         
         job_match = None
@@ -103,6 +104,7 @@ def analyze_resume():
         traceback.print_exc()
         return jsonify({'error': f'Error analyzing resume: {str(e)}'}), 500
 
+
 def calculate_overall_score(ats_results, content_quality, skill_results, job_match):
     ats_score = ats_results['score']
     quality_score = content_quality['overall_quality_score']
@@ -115,10 +117,11 @@ def calculate_overall_score(ats_results, content_quality, skill_results, job_mat
     
     return round(overall, 2)
 
+
 @app.route('/health')
 def health():
     return jsonify({'status': 'healthy'})
 
+
 if __name__ == '__main__':
-    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     app.run(host='0.0.0.0', port=5000, debug=True)
