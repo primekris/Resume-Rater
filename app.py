@@ -1,4 +1,11 @@
 import os
+
+
+# Set the folder name and create if it doesn't exist
+UPLOAD_FOLDER = os.path.join(os.getcwd(), 'uploads')
+if not os.path.exists(UPLOAD_FOLDER):
+    os.makedirs(UPLOAD_FOLDER)
+
 import sys
 from flask import Flask, render_template, request, jsonify
 from flask_cors import CORS
